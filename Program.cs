@@ -1,14 +1,11 @@
 
-using Azure;
-using Azure.AI.OpenAI;
-
 using DocumentQA.Data;
 using DocumentQA.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using OpenAI.Chat;
+
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -44,8 +41,8 @@ builder.Services.AddControllers();
 builder.Services.AddSingleton<ITextChunker, TextChunker>();
 builder.Services.AddScoped<IRetrievalService, RetrievalService>();
 builder.Services.AddScoped<IRagService, RagService>();
-builder.Services.AddSingleton<IEmbeddingService, AzureOpenAIEmbeddingService>();
-builder.Services.AddSingleton<ILlmService, AzureOpenAiLlmService>();
+builder.Services.AddSingleton<IEmbeddingService, OpenAIEmbeddingService>();
+builder.Services.AddSingleton<ILlmService, OpenAILlmService>();
 
 builder.Services.AddSingleton<IFileStorage>(sp =>
 {
@@ -55,32 +52,6 @@ builder.Services.AddSingleton<IFileStorage>(sp =>
 }
 
 );
-builder.Services.AddScoped<IOcrService>(sp =>
-{
-    var config = sp.GetRequiredService<IConfiguration>();
-
-    var endpoint = config["AzureOcr:Endpoint"];
-    var apiKey = config["AzureOcr:ApiKey"];
-
-    return new OcrService(endpoint, apiKey);
-});
-
-builder.Services.AddSingleton<ChatClient>(sp =>
-{
-    var config = sp.GetRequiredService<IConfiguration>();
-
-    var endpoint = config["AzureOpenAI:Endpoint"];
-    var key = config["AzureOpenAI:ApiKey"];
-    var deployment = config["AzureOpenAI:ChatDeployment"];
-
-    var client = new AzureOpenAIClient(
-        new Uri(endpoint),
-        new AzureKeyCredential(key)
-    );
-
-    return client.GetChatClient(deployment);
-});
-
 // File storage
 builder.Services.AddSingleton<IFileStorage>(sp =>
 {
@@ -90,7 +61,7 @@ builder.Services.AddSingleton<IFileStorage>(sp =>
 });
 
 // Processing + persistence
-builder.Services.AddScoped<IDocumentProcessor, DocumentProcessor>();
+builder.Services.AddScoped<IDocumentProcessorPipeline, DocumentProcessorPipeline>();
 builder.Services.AddScoped<IDocumentPersistence, DocumentPersistence>();
 
 // PDF extraction

@@ -20,9 +20,8 @@ namespace DocumentQA.Api.Controllers
         private readonly IChunkStore _chunkStore;
         private readonly ILlmService _llm;
         private readonly VectorDbContext _db;
-        private readonly IOcrService _ocr;
         private readonly IFileStorage _fileStore;
-        private readonly IDocumentProcessor _docProcessor;
+        private readonly IDocumentProcessorPipeline _docProcessor;
         private readonly IFileHashService _fileHashService;
 
         public UploadController(
@@ -31,9 +30,8 @@ namespace DocumentQA.Api.Controllers
             IEmbeddingService embeddingService,
             IChunkStore chunkStore,
             ILlmService llm,
-            IOcrService ocr,
             IFileStorage fileStore,
-            IDocumentProcessor docProcessor,
+            IDocumentProcessorPipeline docProcessor,
             IFileHashService fileHashService,
             VectorDbContext db)
         {
@@ -42,7 +40,6 @@ namespace DocumentQA.Api.Controllers
             _embeddingService = embeddingService;
             _chunkStore = chunkStore;
             _llm = llm;
-            _ocr = ocr;
             _fileStore = fileStore;
             _docProcessor = docProcessor;
             _fileHashService = fileHashService;

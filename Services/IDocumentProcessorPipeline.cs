@@ -2,7 +2,7 @@
 
 namespace DocumentQA.Services
 {
-    public interface IDocumentProcessor
+    public interface IDocumentProcessorPipeline
     {
         Task<DocumentProcessingResult> ProcessAsync(string documentId, string fileName, string checksum, string userId);
     }

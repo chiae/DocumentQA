@@ -4,20 +4,18 @@ using UglyToad.PdfPig;
 
 namespace DocumentQA.Services
 {
-    public class DocumentProcessor : IDocumentProcessor
+    public class DocumentProcessorPipeline : IDocumentProcessorPipeline
     {
         private readonly IFileStorage _storage;
         private readonly IPdfTextExtractor _extractor;
-        private readonly IOcrService _ocr;
         private readonly ITextChunker _chunker;
         private readonly ILlmService _llm;
         private readonly IEmbeddingService _embedding;
         private readonly IDocumentPersistence _persistence;
 
-        public DocumentProcessor(
+        public DocumentProcessorPipeline(
             IFileStorage storage,
             IPdfTextExtractor extractor,
-            IOcrService ocr,
             ITextChunker chunker,
             ILlmService llm,
             IEmbeddingService embedding,
@@ -25,7 +23,6 @@ namespace DocumentQA.Services
         {
             _storage = storage;
             _extractor = extractor;
-            _ocr = ocr;
             _chunker = chunker;
             _llm = llm;
             _embedding = embedding;
@@ -45,12 +42,6 @@ namespace DocumentQA.Services
             using (var stream = await _storage.OpenReadAsync(documentId))
             {
                 text = _extractor.ExtractText(stream);
-
-                if (string.IsNullOrWhiteSpace(text))
-                {
-                    stream.Position = 0;
-                    text = await _ocr.ExtractTextAsync(stream);
-                }
             }
 
             if (string.IsNullOrWhiteSpace(text))

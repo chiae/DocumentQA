@@ -68,6 +68,8 @@ namespace DocumentQA.Controllers
 
             return Ok(doc);
         }
+
+        [AllowAnonymous]
         [HttpGet("{id}/file")]
         public async Task<IActionResult> GetDocumentFile(string id)
         {

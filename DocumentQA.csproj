@@ -13,10 +13,6 @@
   </ItemGroup>
 
 	<ItemGroup>
-    <PackageReference Include="Azure.AI.OpenAI" Version="2.1.0" />
-    <PackageReference Include="Azure.AI.Vision.ImageAnalysis" Version="1.0.0" />
-		<PackageReference Include="Azure.AI.DocumentIntelligence" Version="1.0.0-beta.3" />
-    <PackageReference Include="Azure.Core" Version="1.51.1" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.2" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.2" />
@@ -24,6 +20,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="OpenAI" Version="2.9.1" />
     <PackageReference Include="PdfPig" Version="0.1.13" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.0" />
     <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="10.1.0" />
@@ -33,4 +30,4 @@
 	  <Folder Include="Factories\" />
 	</ItemGroup>
 
-</Project>
+</Project>   
